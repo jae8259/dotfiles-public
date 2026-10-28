@@ -1,0 +1,14 @@
+starship/.config/starship.toml
+  h_5a520dbae9ea8b 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4993ae3fdb5e17820aef8eccb6077f553830f49c",
+  "prompts": {},
+  "humans": {
+    "h_5a520dbae9ea8b": {
+      "author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
