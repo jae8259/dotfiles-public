@@ -1,0 +1,19 @@
+atuin/.config/atuin/config.toml
+  s_b7736564c2ce56::t_9d607841044a06 206-208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "98ea4bf057faf5df9a32f756ee39d0c8dd4485be",
+  "prompts": {},
+  "sessions": {
+    "s_b7736564c2ce56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "518325ef-717b-43c4-ad5f-ff4641942f20",
+        "model": "unknown"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
