@@ -28,13 +28,16 @@ Neovim enables LazyVim's clangd extra and trusted project-local configuration.
 See [`docs/project-clangd.md`](docs/project-clangd.md) for the `.nvim.lua` and
 per-project clangd layout. Gitsigns remains enabled through LazyVim core.
 
+Zellij is configured here rather than taken from the source repository. It
+keeps Zellij's default keybindings (`Ctrl p` pane, `Ctrl t` tab, `Ctrl g` lock).
+
 ## Omitted source-repo tools
 
 These are not part of the server tool list:
 
 ```text
 aerospace gh-dash hammerspoon karabiner kindavim nix nix-darwin
-nushell opencode sketchybar skhd ssh wezterm zellij
+nushell opencode sketchybar skhd ssh wezterm
 ```
 
 ## Server programs
@@ -42,7 +45,7 @@ nushell opencode sketchybar skhd ssh wezterm zellij
 Install these through the lab-supported package manager:
 
 ```text
-git stow zsh tmux nvim
+git stow zsh tmux zellij nvim
 fd rg fzf eza zoxide
 atuin starship sesh television yazi
 zsh-autosuggestions zsh-syntax-highlighting
