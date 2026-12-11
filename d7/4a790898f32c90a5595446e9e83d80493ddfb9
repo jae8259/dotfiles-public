@@ -1,0 +1,23 @@
+Makefile
+  s_c6a84a1f6667e5::t_ea22080b5eabdb 31
+zsh/.config/zsh/dotfiles.zsh
+  s_c6a84a1f6667e5::t_a9d038968f381c 46-53
+README.md
+  s_c6a84a1f6667e5::t_52ba34b698ffc6 94-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d74a790898f32c90a5595446e9e83d80493ddfb9",
+  "prompts": {},
+  "sessions": {
+    "s_c6a84a1f6667e5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "08d7c7f4-3f2e-48ed-9dc1-4218b41b9ccf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
