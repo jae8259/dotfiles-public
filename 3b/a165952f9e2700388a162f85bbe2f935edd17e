@@ -1,0 +1,19 @@
+.gitignore
+  s_c6a84a1f6667e5::t_f6bf0fe7709e42 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ba165952f9e2700388a162f85bbe2f935edd17e",
+  "prompts": {},
+  "sessions": {
+    "s_c6a84a1f6667e5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "08d7c7f4-3f2e-48ed-9dc1-4218b41b9ccf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
