@@ -3,3 +3,4 @@
 *.swo
 yazi/.config/yazi/flavors/
 tmux/.config/tmux/plugins/
+jj/.config/jj/repos/
