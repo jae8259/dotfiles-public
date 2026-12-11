@@ -1,0 +1,23 @@
+README.md
+  s_97f5b14e370e0f::t_07b4cb0f35523e 48,56-65,67-68
+  s_97f5b14e370e0f::t_bb421b257cc111 50,66
+  s_97f5b14e370e0f::t_217203456909ae 69-70
+Makefile
+  s_97f5b14e370e0f::t_bb421b257cc111 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c54c5c50a4f18c5d0444fea089d9be7e28de2486",
+  "prompts": {},
+  "sessions": {
+    "s_97f5b14e370e0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ecc68cd0-2c53-4791-837e-d89fbc39248d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
