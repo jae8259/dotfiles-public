@@ -1,0 +1,9 @@
+[opener]
+image_viewer = [
+    { run = 'mcat -I %s', block = true, desc = "View image" },
+]
+
+[open]
+prepend_rules = [
+    { mime = "image/*", use = "image_viewer" },
+]
