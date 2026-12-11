@@ -1,0 +1,21 @@
+yazi/.config/yazi/scripts/dl-local
+  s_b7736564c2ce56::t_a2f74e9d5a6869 1-113
+yazi/.config/yazi/keymap.toml
+  s_b7736564c2ce56::t_4902dfd2315feb 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1bf63042223022be29346c431416c3afaa1ae57c",
+  "prompts": {},
+  "sessions": {
+    "s_b7736564c2ce56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "518325ef-717b-43c4-ad5f-ff4641942f20",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
