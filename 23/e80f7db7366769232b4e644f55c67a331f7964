@@ -1,0 +1,19 @@
+yazi/.config/yazi/yazi.toml
+  s_b7736564c2ce56::t_88b991e85422ac 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "23e80f7db7366769232b4e644f55c67a331f7964",
+  "prompts": {},
+  "sessions": {
+    "s_b7736564c2ce56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "518325ef-717b-43c4-ad5f-ff4641942f20",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
