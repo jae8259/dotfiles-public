@@ -91,6 +91,13 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 Then start tmux and press `prefix` + `I`. The prefix is `Ctrl-a`.
 
+Install zsh-vi-mode once:
+
+```sh
+git clone https://github.com/jeffreytse/zsh-vi-mode \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-vi-mode"
+```
+
 Remove the server links with:
 
 ```sh

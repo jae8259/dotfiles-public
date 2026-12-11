@@ -43,6 +43,14 @@ if command -v fd >/dev/null 2>&1; then
   export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 fi
 
+# zsh-vi-mode must initialize before fzf/atuin so it doesn't clobber their keybindings.
+zvm_plugin="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
+if [[ -r "$zvm_plugin" ]]; then
+  ZVM_INIT_MODE=sourcing
+  source "$zvm_plugin"
+fi
+unset zvm_plugin
+
 if command -v fzf >/dev/null 2>&1; then
   fzf_init="$(fzf --zsh 2>/dev/null)" && eval "$fzf_init"
   unset fzf_init
