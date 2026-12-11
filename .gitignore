@@ -2,3 +2,4 @@
 *.swp
 *.swo
 yazi/.config/yazi/flavors/
+tmux/.config/tmux/plugins/
