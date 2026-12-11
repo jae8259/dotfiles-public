@@ -1,0 +1,5 @@
+[mgr]
+prepend_keymap = [
+    # Send the selected (or hovered) files to ~/Downloads on the Mac running iTerm2.
+    { on = "e", run = "shell '~/.config/yazi/scripts/dl-local %s'", desc = "Download to local Mac (iTerm2)" },
+]

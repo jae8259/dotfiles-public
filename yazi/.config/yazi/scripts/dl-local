@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Send files from this (remote) machine to the Downloads folder of the Mac
+running iTerm2, using iTerm2's file-download escape sequences (like it2dl).
+No scp or reverse connection needed: the bytes travel over the terminal.
+
+Zellij swallows the sequences, so inside Zellij they are written straight to
+the terminal the Zellij client is attached to. Zellij keeps drawing on that
+same terminal, so the file is sent with iTerm2's multipart protocol: every
+part is a complete sequence issued in a single write(), which the kernel does
+not interleave with other writers. Inside tmux each part is wrapped in a
+passthrough (needs `set -g allow-passthrough on`).
+
+Directories are sent as <name>.tar.gz.
+"""
+import base64
+import io
+import os
+import subprocess
+import sys
+import tarfile
+
+CHUNK = 48 * 1024  # raw bytes per part (multiple of 3: no base64 padding mid-file)
+ESC, BEL = b"\033", b"\a"
+
+
+def zellij_client_ttys():
+    session = os.environ.get("ZELLIJ_SESSION_NAME", "")
+    out = subprocess.run(
+        ["ps", "-u", str(os.getuid()), "-o", "tty=,args="],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    every, named = [], []
+    for line in out.splitlines():
+        fields = line.split()
+        if len(fields) < 2 or fields[0] == "?":
+            continue
+        tty, args = fields[0], fields[1:]
+        if os.path.basename(args[0]) != "zellij" or "--server" in args:
+            continue
+        every.append("/dev/" + tty)
+        if session and session in args[1:]:
+            named.append("/dev/" + tty)
+    if named:
+        return named
+    if len(every) == 1:
+        return every
+    sys.exit(f"dl-local: cannot tell which terminal Zellij session '{session}' is attached to")
+
+
+def targets():
+    if os.environ.get("ZELLIJ"):
+        return zellij_client_ttys()
+    return ["/dev/tty"]
+
+
+def osc(body):
+    seq = ESC + b"]1337;" + body + BEL
+    if os.environ.get("TMUX") and not os.environ.get("ZELLIJ"):
+        seq = ESC + b"Ptmux;" + seq.replace(ESC, ESC + ESC) + ESC + b"\\"
+    return seq
+
+
+def write_all(fd, data):
+    while data:
+        data = data[os.write(fd, data):]
+
+
+def send(fds, name, stream, size=None):
+    header = b"MultipartFile=name=" + base64.b64encode(name.encode())
+    if size is not None:
+        header += b";size=%d" % size
+    header += b";inline=0"
+    for fd in fds:
+        write_all(fd, osc(header))
+    while True:
+        chunk = stream.read(CHUNK)
+        if not chunk:
+            break
+        part = osc(b"FilePart=" + base64.b64encode(chunk))
+        for fd in fds:
+            write_all(fd, part)
+    for fd in fds:
+        write_all(fd, osc(b"FileEnd"))
+
+
+def main(paths):
+    if not paths:
+        sys.exit("usage: dl-local FILE...")
+    fds = [os.open(t, os.O_WRONLY | os.O_NOCTTY) for t in targets()]
+    status = 0
+    for path in paths:
+        path = os.path.abspath(path)
+        name = os.path.basename(path)
+        try:
+            if os.path.isdir(path):
+                buf = io.BytesIO()
+                with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+                    tar.add(path, arcname=name)
+                buf.seek(0)
+                name += ".tar.gz"
+                send(fds, name, buf, buf.getbuffer().nbytes)
+            else:
+                with open(path, "rb") as f:
+                    send(fds, name, f, os.fstat(f.fileno()).st_size)
+            print(f"sent {name}")
+        except OSError as e:
+            print(f"dl-local: {path}: {e}", file=sys.stderr)
+            status = 1
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
