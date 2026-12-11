@@ -1,0 +1,19 @@
+yazi/.config/yazi/yazi.toml
+  s_7c42994ef63bba::t_7919efda3bd4a4 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "25fabbd3e72c6690a0a26571176694604f22a6d6",
+  "prompts": {},
+  "sessions": {
+    "s_7c42994ef63bba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7128fd0f-2278-4250-9699-e29b698c8487",
+        "model": "unknown"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
