@@ -21,7 +21,7 @@ unstow-mac:
 	$(STOW) --delete $(SERVER_PACKAGES)
 
 check:
-	@for tool in git stow zsh tmux zellij nvim fd rg fzf eza zoxide atuin starship sesh tv yazi jj difft mise direnv; do \
+	@for tool in git stow make zsh tmux zellij nvim node fd rg fzf eza zoxide atuin starship sesh tv yazi mcat jj difft mise direnv; do \
 		if command -v $$tool >/dev/null 2>&1; then \
 			printf 'ok       %s\n' $$tool; \
 		else \

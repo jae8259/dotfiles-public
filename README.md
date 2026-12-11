@@ -45,12 +45,27 @@ nushell opencode sketchybar skhd ssh wezterm
 Install these through the lab-supported package manager:
 
 ```text
-git stow zsh tmux zellij nvim
+git stow make zsh tmux zellij nvim nodejs
 fd rg fzf eza zoxide
-atuin starship sesh television yazi
+atuin starship sesh television yazi mcat
 zsh-autosuggestions zsh-syntax-highlighting
 jj difftastic
 mise direnv
+```
+
+`make` drives the Stow targets below, and Node.js (`node`/`npm`) is needed by
+Neovim for Mason-installed language servers and formatters.
+
+Where the lab has no system package manager access, most of these are
+available from conda-forge:
+
+```sh
+conda install -c conda-forge \
+  git stow make nodejs zsh tmux zellij \
+  fd-find ripgrep fzf eza zoxide \
+  atuin starship sesh television yazi mcat \
+  zsh-autosuggestions zsh-syntax-highlighting \
+  jujutsu difftastic
 ```
 
 The Television executable is named `tv`. On some Linux distributions, `fd` is
