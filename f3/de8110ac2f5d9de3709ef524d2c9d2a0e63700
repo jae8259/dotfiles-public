@@ -1,0 +1,28 @@
+nvim/.config/nvim/lua/plugins/bookmarks.lua
+  s_b83b161a9dd12c::t_3aca16cc36a45f 4-5
+  s_b83b161a9dd12c::t_3534a1418eb7a2 1-3,6-22
+nvim/.config/nvim/lua/config/keymaps.lua
+  s_b83b161a9dd12c::t_81621348f4faad 6-7
+nvim/.config/nvim/lazyvim.json
+  s_b83b161a9dd12c::t_56f7fb1e510cec 7,9-10
+nvim/.config/nvim/lazy-lock.json
+  s_b83b161a9dd12c::t_56f7fb1e510cec 9,33,50
+  s_b83b161a9dd12c::t_3aca16cc36a45f 5
+  s_b83b161a9dd12c::t_9330502e46aeb7 2,4,7,10,12-16,20-22,24-25,27-28,31,36-37,39-41,43-45,47,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f3de8110ac2f5d9de3709ef524d2c9d2a0e63700",
+  "prompts": {},
+  "sessions": {
+    "s_b83b161a9dd12c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "62351b8e-b977-4133-aa6f-71fcb519e2b2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
