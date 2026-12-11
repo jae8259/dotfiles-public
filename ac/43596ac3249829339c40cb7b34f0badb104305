@@ -1,0 +1,25 @@
+zellij/.config/zellij/config.kdl
+  s_b83b161a9dd12c::t_56f7fb1e510cec 1-71
+  s_b83b161a9dd12c::t_09af936d12fd7e 72-580
+Makefile
+  s_b83b161a9dd12c::t_56f7fb1e510cec 2,24
+README.md
+  s_b83b161a9dd12c::t_56f7fb1e510cec 31-33
+  s_b83b161a9dd12c::t_32554b554807e9 40,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ac43596ac3249829339c40cb7b34f0badb104305",
+  "prompts": {},
+  "sessions": {
+    "s_b83b161a9dd12c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "62351b8e-b977-4133-aa6f-71fcb519e2b2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
