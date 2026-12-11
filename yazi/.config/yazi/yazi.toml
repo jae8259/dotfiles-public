@@ -1,6 +1,6 @@
 [opener]
 image_viewer = [
-    { run = 'mcat -I %s', block = true, desc = "View image" },
+    { run = 'mcat --sixel -I %s', block = true, desc = "View image" },
 ]
 
 [open]
