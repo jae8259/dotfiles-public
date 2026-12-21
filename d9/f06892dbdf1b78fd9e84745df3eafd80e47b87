@@ -1,0 +1,24 @@
+nvim/.config/nvim/lazyvim.json
+  s_290826b2186e98::t_968a4d1c4fe840 11
+  s_290826b2186e98::t_d5fa3726631daa 10
+nvim/.config/nvim/lua/config/autocmds.lua
+  s_290826b2186e98::t_6649a1bbf724fe 9-96
+nvim/.config/nvim/lazy-lock.json
+  s_290826b2186e98::t_968a4d1c4fe840 51-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9f06892dbdf1b78fd9e84745df3eafd80e47b87",
+  "prompts": {},
+  "sessions": {
+    "s_290826b2186e98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "708b59c1-e5bb-4a26-a350-302e737508ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
