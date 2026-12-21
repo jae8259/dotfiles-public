@@ -4,3 +4,5 @@
 yazi/.config/yazi/flavors/
 tmux/.config/tmux/plugins/
 jj/.config/jj/repos/
+yazi/.config/yazi/plugins/*
+!yazi/.config/yazi/plugins/html.yazi/

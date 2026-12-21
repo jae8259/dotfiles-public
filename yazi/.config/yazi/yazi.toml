@@ -2,8 +2,22 @@
 image_viewer = [
     { run = 'mcat --sixel -I %s', block = true, desc = "View image" },
 ]
+# nvim opens SQLite files in the vim-dadbod-ui drawer (see nvim's config/autocmds.lua).
+sqlite = [
+    { run = 'nvim %s', block = true, desc = "Browse in nvim (DBUI)" },
+    { run = 'sqlite3 %s1', block = true, desc = "sqlite3 shell" },
+]
 
 [open]
 prepend_rules = [
     { mime = "image/*", use = "image_viewer" },
+    { mime = "application/sqlite3", use = [ "sqlite", "reveal" ] },
+]
+
+[plugin]
+prepend_previewers = [
+    # Tables, row counts and columns. piper.yazi comes from package.toml (`ya pkg install`).
+    { mime = "application/sqlite3", run = 'piper -- ~/.config/yazi/scripts/sqlite-preview "$1"' },
+    # Rendered page (headless Chrome screenshot): plugins/html.yazi. Enter still opens the source.
+    { mime = "text/html", run = "html" },
 ]

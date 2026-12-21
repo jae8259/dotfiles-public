@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Yazi preview (through piper.yazi) of a SQLite file: every table and view,
+with its row count and columns. Opens the file read-only, and stops counting a
+table's rows after a moment so a huge table doesn't stall the preview.
+"""
+import pathlib
+import sqlite3
+import sys
+import time
+
+BOLD, DIM, CYAN, RESET = "\033[1m", "\033[2m", "\033[36m", "\033[0m"
+COUNT_BUDGET = 0.3  # seconds to spend counting one table's rows
+
+
+def quote(name):
+    return '"' + name.replace('"', '""') + '"'
+
+
+def row_count(db, table):
+    deadline = time.monotonic() + COUNT_BUDGET
+    db.set_progress_handler(lambda: time.monotonic() > deadline, 10_000)
+    try:
+        n = db.execute(f"SELECT count(*) FROM {quote(table)}").fetchone()[0]
+        return f"{n:,} row{'' if n == 1 else 's'}"
+    except sqlite3.OperationalError:  # interrupted: too many rows to count quickly
+        return "many rows"
+    finally:
+        db.set_progress_handler(None, 0)
+
+
+def main(path):
+    uri = pathlib.Path(path).absolute().as_uri() + "?mode=ro"
+    try:
+        db = sqlite3.connect(uri, uri=True)
+        objects = db.execute(
+            "SELECT type, name FROM sqlite_master"
+            " WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%'"
+            " ORDER BY type, name"
+        ).fetchall()
+    except sqlite3.Error as e:
+        print(f"sqlite-preview: {e}")
+        return 1
+    if not objects:
+        print(f"{DIM}(no tables){RESET}")
+    for kind, name in objects:
+        what = row_count(db, name) if kind == "table" else "view"
+        print(f"{BOLD}{CYAN}{name}{RESET} {DIM}{what}{RESET}")
+        columns = db.execute("SELECT name, type, pk, \"notnull\" FROM pragma_table_info(?)", (name,)).fetchall()
+        width = max((len(c[0]) for c in columns), default=0)
+        for col, type_, pk, notnull in columns:
+            flags = " ".join(f for f, on in (("PK", pk), ("NOT NULL", notnull)) if on)
+            print(f"  {col:<{width}}  {DIM}{f'{type_} {flags}'.strip()}{RESET}")
+        print()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

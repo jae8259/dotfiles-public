@@ -1,0 +1,15 @@
+#!/bin/sh
+# Screenshot an HTML file with headless Chrome (for the html.yazi previewer).
+# Remote <link>s (web fonts) are dropped first: Chrome stalls on them on this
+# machine, and a preview of a local file can do without them. <base> keeps the
+# page's relative paths pointing at its own directory.
+set -eu
+src=$(realpath "$1") out=$2
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+dir=$(printf '%s' "${src%/*}" | sed 's/[&|\\]/\\&/g')
+sed -E -e 's/<link[^>]*href="https?:[^>]*>//g' \
+  -e "0,/<!doctype html>/I s|<!doctype html>|&<base href=\"file://$dir/\">|I" "$src" >"$work/page.html"
+timeout 20 google-chrome --headless --disable-gpu --hide-scrollbars --no-first-run \
+  --user-data-dir="$work/profile" --window-size=1600,1800 --screenshot="$out" \
+  "$work/page.html" >/dev/null 2>&1
