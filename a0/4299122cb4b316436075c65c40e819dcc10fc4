@@ -1,0 +1,33 @@
+yazi/.config/yazi/yazi.toml
+  s_290826b2186e98::t_ffa0c554f11864 21-22
+  s_290826b2186e98::t_ca56874f8f9f2e 14,20
+  s_290826b2186e98::t_fd06275d0a3b46 5-9,15-19
+yazi/.config/yazi/scripts/html-shot
+  s_290826b2186e98::t_db7bbc97b65f17 1-15
+.gitignore
+  s_290826b2186e98::t_ffa0c554f11864 7-8
+yazi/.config/yazi/plugins/html.yazi/main.lua
+  s_290826b2186e98::t_c09334888190fe 1-2,26-28,32
+  s_290826b2186e98::t_ffa0c554f11864 3-25,29-31,33-41
+yazi/.config/yazi/package.toml
+  s_290826b2186e98::t_2fee3cd1de76ac 1-4
+yazi/.config/yazi/scripts/sqlite-preview
+  s_290826b2186e98::t_ab9be54466c42c 52
+  s_290826b2186e98::t_013a3b3d140c4c 1-51,53-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a04299122cb4b316436075c65c40e819dcc10fc4",
+  "prompts": {},
+  "sessions": {
+    "s_290826b2186e98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "708b59c1-e5bb-4a26-a350-302e737508ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jae8259 <jae8259@snu.ac.kr>"
+    }
+  }
+}
